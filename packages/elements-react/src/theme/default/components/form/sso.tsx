@@ -82,6 +82,19 @@ export function DefaultButtonSocial({
       aria-label={label}
       {...buttonProps}
     >
+      {showLabel && node.meta.label ? (
+        <span className={cn("block", showLabel ? "size-4" : "size-5")}></span>
+      ) : null}
+
+      {isSubmitting && (
+        <Spinner className="size-6 stroke-button-social-foreground-default" />
+      )}
+      {showLabel && node.meta.label ? (
+        <span className="grow group-disabled:opacity-20 group-loading:opacity-20">
+          {label}
+        </span>
+      ) : null}
+
       <span
         className={cn(
           "relative group-disabled:opacity-20 group-loading:opacity-20",
@@ -94,18 +107,6 @@ export function DefaultButtonSocial({
           <GenericLogo label={provider.slice(0, 1)} />
         )}
       </span>
-
-      {isSubmitting && (
-        <Spinner className="size-6 stroke-button-social-foreground-default" />
-      )}
-      {showLabel && node.meta.label ? (
-        <>
-          <span className="grow group-disabled:opacity-20 group-loading:opacity-20">
-            {label}
-          </span>
-          <span className={cn("block", showLabel ? "size-4" : "size-5")}></span>
-        </>
-      ) : null}
     </button>
   )
 }
